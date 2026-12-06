@@ -1,1 +1,250 @@
-{}
+{
+  "dreams/the-forest-that-grew-downward-1": {
+    "w": 1080,
+    "h": 1920,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "dreams/the-forest-that-grew-downward-2": {
+    "w": 1080,
+    "h": 1920,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "dreams/letters-that-became-lilies-1": {
+    "w": 1080,
+    "h": 1920,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "dreams/letters-that-became-lilies-2": {
+    "w": 1080,
+    "h": 1920,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "dreams/a-field-of-small-flames-1": {
+    "w": 1080,
+    "h": 1920,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "dreams/a-field-of-small-flames-2": {
+    "w": 1080,
+    "h": 1920,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "dreams/the-bell-that-rings-inward-1": {
+    "w": 1080,
+    "h": 1920,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "dreams/the-bell-that-rings-inward-2": {
+    "w": 1080,
+    "h": 1920,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "dreams/the-orchard-of-paper-moons-1": {
+    "w": 1920,
+    "h": 1080,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "dreams/the-orchard-of-paper-moons-2": {
+    "w": 1080,
+    "h": 1920,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "dreams/the-library-where-rain-is-shelved-1": {
+    "w": 1920,
+    "h": 1080,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "dreams/the-library-where-rain-is-shelved-2": {
+    "w": 1080,
+    "h": 1920,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "dreams/the-bridge-of-resting-birds-1": {
+    "w": 1920,
+    "h": 1080,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "dreams/the-bridge-of-resting-birds-2": {
+    "w": 1080,
+    "h": 1920,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "dreams/the-lighthouse-that-keeps-the-night-1": {
+    "w": 1920,
+    "h": 1080,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "dreams/the-lighthouse-that-keeps-the-night-2": {
+    "w": 1080,
+    "h": 1920,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "stories/the-spare-bowl-01": {
+    "w": 1344,
+    "h": 768,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "stories/the-spare-bowl-04": {
+    "w": 1344,
+    "h": 768,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "stories/the-spare-bowl-06": {
+    "w": 1344,
+    "h": 768,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "stories/the-night-desk-01": {
+    "w": 1344,
+    "h": 768,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "stories/the-night-desk-04": {
+    "w": 1344,
+    "h": 768,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "stories/the-night-desk-06": {
+    "w": 1344,
+    "h": 768,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "stories/still-soft-01": {
+    "w": 1344,
+    "h": 768,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "stories/still-soft-04": {
+    "w": 1344,
+    "h": 768,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "stories/still-soft-06": {
+    "w": 1344,
+    "h": 768,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "stories/until-our-stop-01": {
+    "w": 1344,
+    "h": 768,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "stories/until-our-stop-04": {
+    "w": 1344,
+    "h": 768,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "stories/until-our-stop-06": {
+    "w": 1344,
+    "h": 768,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "stories/heavy-little-dot-01": {
+    "w": 1344,
+    "h": 768,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "stories/heavy-little-dot-04": {
+    "w": 1344,
+    "h": 768,
+    "sizes": [
+      1600,
+      800
+    ]
+  },
+  "stories/heavy-little-dot-06": {
+    "w": 1344,
+    "h": 768,
+    "sizes": [
+      1600,
+      800
+    ]
+  }
+}
