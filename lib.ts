@@ -19,7 +19,8 @@ export function srcSet(key: string) {
   const sizes = info?.sizes ?? [800, 1600];
   return sizes
     .map((s) => {
-      const w = info ? Math.round((info.w >= info.h ? s : (s * info.w) / info.h)) : s;
+      const scale = info ? Math.min(1, s / Math.max(info.w, info.h)) : 1;
+      const w = info ? Math.round(info.w * scale) : s;
       return `${src(key, s)} ${w}w`;
     })
     .join(", ");
