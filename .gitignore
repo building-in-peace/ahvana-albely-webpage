@@ -14,3 +14,7 @@ next-env.d.ts
 # web cuts for the click-to-play hero may be committed
 !public/video/
 !public/video/*.mp4
+
+# public icons and the tiled grain may be committed
+!public/apple-touch-icon.png
+!public/images/**/*.png

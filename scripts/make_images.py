@@ -16,7 +16,7 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "images"
 MANIFEST = ROOT / "content" / "images.json"
-SIZES = [1600, 800]
+SIZES = [1600, 1200, 800, 400]
 
 def load_sources(path: Path) -> dict:
     """Source list: {"<key>": "<absolute master path>", ...}.

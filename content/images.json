@@ -4,7 +4,9 @@
     "h": 1920,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "dreams/the-forest-that-grew-downward-2": {
@@ -12,7 +14,9 @@
     "h": 1920,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "dreams/letters-that-became-lilies-1": {
@@ -20,7 +24,9 @@
     "h": 1920,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "dreams/letters-that-became-lilies-2": {
@@ -28,7 +34,9 @@
     "h": 1920,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "dreams/a-field-of-small-flames-1": {
@@ -36,7 +44,9 @@
     "h": 1920,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "dreams/a-field-of-small-flames-2": {
@@ -44,7 +54,9 @@
     "h": 1920,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "dreams/the-bell-that-rings-inward-1": {
@@ -52,7 +64,9 @@
     "h": 1920,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "dreams/the-bell-that-rings-inward-2": {
@@ -60,7 +74,9 @@
     "h": 1920,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "dreams/the-orchard-of-paper-moons-1": {
@@ -68,7 +84,9 @@
     "h": 1080,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "dreams/the-orchard-of-paper-moons-2": {
@@ -76,7 +94,9 @@
     "h": 1920,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "dreams/the-library-where-rain-is-shelved-1": {
@@ -84,7 +104,9 @@
     "h": 1080,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "dreams/the-library-where-rain-is-shelved-2": {
@@ -92,7 +114,9 @@
     "h": 1920,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "dreams/the-bridge-of-resting-birds-1": {
@@ -100,7 +124,9 @@
     "h": 1080,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "dreams/the-bridge-of-resting-birds-2": {
@@ -108,7 +134,9 @@
     "h": 1920,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "dreams/the-lighthouse-that-keeps-the-night-1": {
@@ -116,7 +144,9 @@
     "h": 1080,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "dreams/the-lighthouse-that-keeps-the-night-2": {
@@ -124,7 +154,9 @@
     "h": 1920,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "stories/the-spare-bowl-01": {
@@ -132,7 +164,9 @@
     "h": 768,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "stories/the-spare-bowl-04": {
@@ -140,7 +174,9 @@
     "h": 768,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "stories/the-spare-bowl-06": {
@@ -148,7 +184,9 @@
     "h": 768,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "stories/the-night-desk-01": {
@@ -156,7 +194,9 @@
     "h": 768,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "stories/the-night-desk-04": {
@@ -164,7 +204,9 @@
     "h": 768,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "stories/the-night-desk-06": {
@@ -172,7 +214,9 @@
     "h": 768,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "stories/still-soft-01": {
@@ -180,7 +224,9 @@
     "h": 768,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "stories/still-soft-04": {
@@ -188,7 +234,9 @@
     "h": 768,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "stories/still-soft-06": {
@@ -196,7 +244,9 @@
     "h": 768,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "stories/until-our-stop-01": {
@@ -204,7 +254,9 @@
     "h": 768,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "stories/until-our-stop-04": {
@@ -212,7 +264,9 @@
     "h": 768,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "stories/until-our-stop-06": {
@@ -220,7 +274,9 @@
     "h": 768,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "stories/heavy-little-dot-01": {
@@ -228,7 +284,9 @@
     "h": 768,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "stories/heavy-little-dot-04": {
@@ -236,7 +294,9 @@
     "h": 768,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   },
   "stories/heavy-little-dot-06": {
@@ -244,7 +304,9 @@
     "h": 768,
     "sizes": [
       1600,
-      800
+      1200,
+      800,
+      400
     ]
   }
 }
