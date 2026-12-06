@@ -543,3 +543,5 @@ html[data-hour="night"] {
   .player__frame picture,
   .player__video { transition: none; }
 }
+
+.player__title { margin: 3rem 0 1rem; }

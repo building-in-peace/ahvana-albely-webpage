@@ -77,6 +77,19 @@ export default function Home() {
             A fifteen-second loop from my first written dream, at 32 frames a second. It stays still until you ask it to play, so the page stays light.
           </figcaption>
         </figure>
+        <h3 className="player__title">A Field of Small Flames</h3>
+        <figure className="player">
+          <ClickToPlayVideo
+            variant="inline"
+            ratio="9x16"
+            title="A Field of Small Flames"
+            film="field-small-flames"
+            alt="A misty hillside at night where small candles in red, amber and gold glass wind upward in one slow spiral"
+          />
+          <figcaption className="muted">
+            Sixteen seconds of a hillside I dreamed on the first of November: candles in coloured glass climbing the slope in one slow spiral, flickering in the mist. <a href={`${basePath}/dreams/a-field-of-small-flames/`}>Read the dream</a>.
+          </figcaption>
+        </figure>
       </section>
 
       <section id="stories" className="section wrap" aria-labelledby="stories-title">

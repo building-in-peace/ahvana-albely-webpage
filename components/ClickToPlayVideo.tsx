@@ -15,27 +15,27 @@ const POSTER = {
 const POSTER_SIZES = [400, 800, 1600] as const;
 type PosterSize = (typeof POSTER_SIZES)[number];
 
-function videoSrc(ratio: VideoRatio) {
-  return `${basePath}/video/forest-downward-${ratio}.mp4`;
+function videoSrc(film: string, ratio: VideoRatio) {
+  return `${basePath}/video/${film}-${ratio}.mp4`;
 }
 
-function posterSrc(ratio: VideoRatio, size: PosterSize, ext: ImgExt = "jpg") {
-  return `${basePath}/images/hero/forest-downward-${ratio}-${size}.${ext}`;
+function posterSrc(film: string, ratio: VideoRatio, size: PosterSize, ext: ImgExt = "jpg") {
+  return `${basePath}/images/hero/${film}-${ratio}-${size}.${ext}`;
 }
 
-function posterSrcSet(ratio: VideoRatio, ext: ImgExt = "jpg") {
+function posterSrcSet(film: string, ratio: VideoRatio, ext: ImgExt = "jpg") {
   // 9x16 posters are tall: the w descriptor must be the actual pixel width.
   const widths: Record<PosterSize, number> = ratio === "16x9" ? { 400: 400, 800: 800, 1600: 1600 } : { 400: 225, 800: 450, 1600: 900 };
-  return POSTER_SIZES.map((s) => `${posterSrc(ratio, s, ext)} ${widths[s]}w`).join(", ");
+  return POSTER_SIZES.map((s) => `${posterSrc(film, ratio, s, ext)} ${widths[s]}w`).join(", ");
 }
 
-function PosterSources({ ratio, sizes, media }: { ratio: VideoRatio; sizes: string; media?: string }) {
+function PosterSources({ film, ratio, sizes, media }: { film: string; ratio: VideoRatio; sizes: string; media?: string }) {
   const mediaProp = media ? { media } : {};
   return (
     <>
-      <source type="image/avif" {...mediaProp} srcSet={posterSrcSet(ratio, "avif")} sizes={sizes} />
-      <source type="image/webp" {...mediaProp} srcSet={posterSrcSet(ratio, "webp")} sizes={sizes} />
-      {media ? <source type="image/jpeg" {...mediaProp} srcSet={posterSrcSet(ratio, "jpg")} sizes={sizes} /> : null}
+      <source type="image/avif" {...mediaProp} srcSet={posterSrcSet(film, ratio, "avif")} sizes={sizes} />
+      <source type="image/webp" {...mediaProp} srcSet={posterSrcSet(film, ratio, "webp")} sizes={sizes} />
+      {media ? <source type="image/jpeg" {...mediaProp} srcSet={posterSrcSet(film, ratio, "jpg")} sizes={sizes} /> : null}
     </>
   );
 }
@@ -44,11 +44,15 @@ export default function ClickToPlayVideo({
   variant,
   ratio = "auto",
   title,
+  film = "forest-downward",
+  alt = "A forest whose trees grow downward, roots in the sky, a thin sheet of light underfoot",
   onPlayingChange,
 }: {
   variant: "hero" | "inline";
   ratio?: VideoRatioChoice;
   title: string;
+  film?: string;
+  alt?: string;
   onPlayingChange?: (playing: boolean) => void;
 }) {
   const fixed = ratio === "auto" ? null : ratio;
@@ -84,14 +88,14 @@ export default function ClickToPlayVideo({
   useEffect(() => {
     if (!started || !videoRef.current) return;
     const el = videoRef.current;
-    if (!el.getAttribute("src")) el.src = videoSrc(active);
+    if (!el.getAttribute("src")) el.src = videoSrc(film, active);
     el.muted = muted;
     if (paused) el.pause();
     else {
       const play = el.play();
       if (play) play.catch(() => undefined);
     }
-  }, [started, active, paused, muted]);
+  }, [started, active, paused, muted, film]);
 
   const start = () => {
     flushSync(() => {
@@ -101,7 +105,7 @@ export default function ClickToPlayVideo({
     onPlayingChange?.(true);
     const el = videoRef.current;
     if (!el) return;
-    if (!el.getAttribute("src")) el.src = videoSrc(active);
+    if (!el.getAttribute("src")) el.src = videoSrc(film, active);
     el.muted = muted;
     const play = el.play();
     if (play) play.catch(() => undefined);
@@ -124,7 +128,6 @@ export default function ClickToPlayVideo({
     setMuted((value) => !value);
   };
 
-  const alt = "A forest whose trees grow downward, roots in the sky, a thin sheet of light underfoot";
   const sizes = variant === "hero" ? "100vw" : "(min-width: 700px) 420px, 90vw";
   const wrapClass = variant === "hero" ? "hero__media" : "player__frame";
   const playClass = variant === "hero" ? "hero__play" : "player__play";
@@ -135,16 +138,16 @@ export default function ClickToPlayVideo({
     <div className={wrapClass}>
       {posterGone ? null : (
         <picture className={ready ? "is-fading" : undefined}>
-          {fixed ? <PosterSources ratio={fixed} sizes={sizes} /> : (
+          {fixed ? <PosterSources film={film} ratio={fixed} sizes={sizes} /> : (
             <>
-              <PosterSources ratio="9x16" sizes={sizes} media="(max-aspect-ratio: 1/1)" />
-              <PosterSources ratio="16x9" sizes={sizes} />
+              <PosterSources film={film} ratio="9x16" sizes={sizes} media="(max-aspect-ratio: 1/1)" />
+              <PosterSources film={film} ratio="16x9" sizes={sizes} />
             </>
           )}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={posterSrc(active, 1600)}
-            srcSet={posterSrcSet(active)}
+            src={posterSrc(film, active, 1600)}
+            srcSet={posterSrcSet(film, active)}
             sizes={sizes}
             width={POSTER[active].w}
             height={POSTER[active].h}

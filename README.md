@@ -33,7 +33,7 @@ npx serve out      # optional local preview
 ## Images and video
 
 - Still images: small web derivatives only (about 1600 px and 800 px on the long edge, JPEG q84 progressive 4:2:0, metadata stripped), made on CPU with `scripts/make_images.py SOURCES_JSON` from masters that stay outside this repo (the source list is kept privately).
-- Video: two light web cuts of *The forest that grew downward* (16:9 and 9:16, 1080p, 32 fps, with ambient sound, about 11 MB each) live in `public/video/`. Masters stay outside the repo. The hero and the moving-images section load a cut only after the visitor clicks Play.
+- Video: two light web cuts of *The forest that grew downward* (16:9 and 9:16, 1080p, 32 fps, with ambient sound, about 11 MB each) live in `public/video/`. Masters stay outside the repo. A third cut, *A Field of Small Flames* (9:16, 1080p, 60 fps, with ambient sound, about 8.6 MB), sits beside them as `field-small-flames-9x16.mp4`, with its posters in `public/images/hero/`. The hero and the moving-images section load a cut only after the visitor clicks Play.
 
 ## License
 
