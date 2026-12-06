@@ -13,8 +13,10 @@ export default function Footer() {
             ))}
           </ul>
         </div>
-        <p className="footer__contact">Write to me. <span className="muted">An address will be here soon.</span></p>
-        <p className="footer__legal muted">© 2026 Adrian Chojnicki. Created together with Ahvana Albely. All rights reserved.</p>
+        <p className="footer__contact">
+          Write to me at <a href="mailto:adrian@chojnicki.pl">adrian@chojnicki.pl</a>.
+        </p>
+        <p className="footer__legal muted">© 2026 AC. Created together with Ahvana Albely. All rights reserved.</p>
       </div>
     </footer>
   );
