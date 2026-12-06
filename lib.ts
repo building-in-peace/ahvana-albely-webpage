@@ -1,0 +1,26 @@
+import manifest from "@/content/images.json";
+
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export type ImageInfo = { w: number; h: number; sizes: number[] };
+const images = manifest as Record<string, ImageInfo>;
+
+/** Web derivative path for an image key, e.g. "dreams/library-1" at a given long edge. */
+export function src(key: string, size = 1600) {
+  return `${basePath}/images/${key}-${size}.jpg`;
+}
+
+export function imageInfo(key: string): ImageInfo | undefined {
+  return images[key];
+}
+
+export function srcSet(key: string) {
+  const info = images[key];
+  const sizes = info?.sizes ?? [800, 1600];
+  return sizes
+    .map((s) => {
+      const w = info ? Math.round((info.w >= info.h ? s : (s * info.w) / info.h)) : s;
+      return `${src(key, s)} ${w}w`;
+    })
+    .join(", ");
+}
