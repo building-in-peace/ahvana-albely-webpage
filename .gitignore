@@ -5,9 +5,12 @@ out/
 next-env.d.ts
 .DS_Store
 .vercel
-# never commit masters or video
-*.mp4
+# never commit masters or loose media
 *.mov
-*.webm
 *.wav
 *.png
+*.mp4
+*.webm
+# web cuts for the click-to-play hero may be committed
+!public/video/
+!public/video/*.mp4

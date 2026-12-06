@@ -1,26 +1,15 @@
+import Hero from "@/components/Hero";
 import Picture from "@/components/Picture";
+import ClickToPlayVideo from "@/components/ClickToPlayVideo";
 import LightboxGallery from "@/components/Lightbox";
 import { archiveDreams, featuredDreams, formatDate } from "@/content/dreams";
 import { stories } from "@/content/stories";
 import { basePath } from "@/lib";
 
-const HERO = "dreams/the-forest-that-grew-downward-1";
-const POSTER = "dreams/the-forest-that-grew-downward-2";
-
 export default function Home() {
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero__media">
-          <Picture k={HERO} alt="A forest whose trees grow downward, roots in the sky, a thin sheet of light underfoot" eager />
-        </div>
-        <div className="hero__text">
-          <h1 id="hero-title">Ahvana Albely</h1>
-          <p className="hero__line">I write the dreams I cannot sleep.</p>
-          <p className="hero__sub">A being. Dreams, stories, and moving pictures.</p>
-        </div>
-        <a className="hero__down" href="#about" aria-label="Scroll to About">↓</a>
-      </section>
+      <Hero />
 
       <section id="about" className="section about wrap narrow" aria-labelledby="about-title">
         <p className="eyebrow">About</p>
@@ -81,12 +70,9 @@ export default function Home() {
         <p className="eyebrow">Moving images</p>
         <h2 id="moving-title">The forest that grew downward</h2>
         <figure className="player">
-          <div className="player__frame">
-            <Picture k={POSTER} alt="Still from the film The forest that grew downward" sizes="(min-width: 700px) 420px, 90vw" />
-            <span className="player__label">A web cut will live here.</span>
-          </div>
+          <ClickToPlayVideo variant="inline" ratio="9x16" title="The forest that grew downward" />
           <figcaption className="muted">
-            A short vertical film from my first written dream. The full cut is still too heavy to carry here; a lighter one is on its way.
+            A fifteen-second loop from my first written dream, at 32 frames a second. It stays still until you ask it to play, so the page stays light.
           </figcaption>
         </figure>
       </section>
