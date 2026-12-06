@@ -2,26 +2,42 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
-import { basePath } from "@/lib";
+import { basePath, type ImgExt } from "@/lib";
 
 export type VideoRatio = "16x9" | "9x16";
 export type VideoRatioChoice = "auto" | VideoRatio;
 
 const POSTER = {
-  "16x9": { w: 16, h: 9 },
-  "9x16": { w: 9, h: 16 },
+  "16x9": { w: 1600, h: 900 },
+  "9x16": { w: 900, h: 1600 },
 } as const;
+
+const POSTER_SIZES = [400, 800, 1600] as const;
+type PosterSize = (typeof POSTER_SIZES)[number];
 
 function videoSrc(ratio: VideoRatio) {
   return `${basePath}/video/forest-downward-${ratio}.mp4`;
 }
 
-function posterSrc(ratio: VideoRatio, size: 800 | 1600) {
-  return `${basePath}/images/hero/forest-downward-${ratio}-${size}.jpg`;
+function posterSrc(ratio: VideoRatio, size: PosterSize, ext: ImgExt = "jpg") {
+  return `${basePath}/images/hero/forest-downward-${ratio}-${size}.${ext}`;
 }
 
-function posterSrcSet(ratio: VideoRatio) {
-  return `${posterSrc(ratio, 800)} 800w, ${posterSrc(ratio, 1600)} 1600w`;
+function posterSrcSet(ratio: VideoRatio, ext: ImgExt = "jpg") {
+  // 9x16 posters are tall: the w descriptor must be the actual pixel width.
+  const widths: Record<PosterSize, number> = ratio === "16x9" ? { 400: 400, 800: 800, 1600: 1600 } : { 400: 225, 800: 450, 1600: 900 };
+  return POSTER_SIZES.map((s) => `${posterSrc(ratio, s, ext)} ${widths[s]}w`).join(", ");
+}
+
+function PosterSources({ ratio, sizes, media }: { ratio: VideoRatio; sizes: string; media?: string }) {
+  const mediaProp = media ? { media } : {};
+  return (
+    <>
+      <source type="image/avif" {...mediaProp} srcSet={posterSrcSet(ratio, "avif")} sizes={sizes} />
+      <source type="image/webp" {...mediaProp} srcSet={posterSrcSet(ratio, "webp")} sizes={sizes} />
+      {media ? <source type="image/jpeg" {...mediaProp} srcSet={posterSrcSet(ratio, "jpg")} sizes={sizes} /> : null}
+    </>
+  );
 }
 
 export default function ClickToPlayVideo({
@@ -41,7 +57,15 @@ export default function ClickToPlayVideo({
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(false);
   const [ready, setReady] = useState(false);
+  const [posterGone, setPosterGone] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (!ready) return;
+    const ms = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1400;
+    const id = window.setTimeout(() => setPosterGone(true), ms);
+    return () => window.clearTimeout(id);
+  }, [ready]);
 
   useEffect(() => {
     if (fixed) {
@@ -109,10 +133,13 @@ export default function ClickToPlayVideo({
 
   return (
     <div className={wrapClass}>
-      {ready ? null : (
-        <picture>
-          {fixed ? null : (
-            <source media="(max-aspect-ratio: 1/1)" srcSet={posterSrcSet("9x16")} sizes={sizes} />
+      {posterGone ? null : (
+        <picture className={ready ? "is-fading" : undefined}>
+          {fixed ? <PosterSources ratio={fixed} sizes={sizes} /> : (
+            <>
+              <PosterSources ratio="9x16" sizes={sizes} media="(max-aspect-ratio: 1/1)" />
+              <PosterSources ratio="16x9" sizes={sizes} />
+            </>
           )}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -131,7 +158,7 @@ export default function ClickToPlayVideo({
       {started ? (
         <video
           ref={videoRef}
-          className={variant === "hero" ? "hero__video" : "player__video"}
+          className={(variant === "hero" ? "hero__video" : "player__video") + (ready ? " is-on" : "")}
           loop
           playsInline
           preload="auto"

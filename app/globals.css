@@ -37,9 +37,11 @@ body::after {
   pointer-events: none;
   opacity: 0.05;
   z-index: 50;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-image: url("/images/grain.webp");
+  background-repeat: repeat;
 }
 
+body { position: relative; }
 img { display: block; max-width: 100%; height: auto; }
 main, .footer, .topbar { position: relative; z-index: 1; }
 .topbar { z-index: 40; }
@@ -116,8 +118,7 @@ h3 { font-size: 1.35rem; margin: 0.9em 0 0.2em; }
   height: 100%;
   object-fit: cover;
   object-position: center 35%;
-  filter: saturate(0.85) brightness(0.72);
-  animation: dissolve 2.4s ease both;
+  filter: saturate(0.9) brightness(0.82);
 }
 .hero::after {
   content: "";
@@ -130,9 +131,12 @@ h3 { font-size: 1.35rem; margin: 0.9em 0 0.2em; }
   z-index: 1;
   padding: 0 clamp(1.25rem, 6vw, 5rem) clamp(4.5rem, 12vh, 8rem);
   max-width: 900px;
-  animation: rise 2s 0.4s ease both;
 }
 .hero__line { font-family: var(--display); font-style: italic; font-size: clamp(1.3rem, 2.6vw, 1.9rem); color: var(--gold); margin: 0 0 0.6rem; }
+.hero__line,
+.hero__sub {
+  animation: rise 1.6s 0.2s ease both;
+}
 .hero__sub { margin: 0; color: var(--mist); letter-spacing: 0.04em; }
 .hero__down {
   position: absolute;
@@ -142,9 +146,13 @@ h3 { font-size: 1.35rem; margin: 0.9em 0 0.2em; }
   transform: translateX(-50%);
   color: var(--mist);
   text-decoration: none;
-  font-size: 1.2rem;
-  opacity: 0.6;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  opacity: 0.55;
 }
+.hero__down svg { display: block; }
 @keyframes dissolve { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
@@ -159,13 +167,24 @@ h3 { font-size: 1.35rem; margin: 0.9em 0 0.2em; }
   object-fit: cover;
   object-position: center 35%;
 }
+.hero__media picture {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 1.2s ease;
+}
+.hero__media picture.is-fading { opacity: 0; pointer-events: none; }
 .hero__video {
   position: absolute;
   inset: 0;
+  opacity: 0;
   filter: saturate(0.9) brightness(0.82);
   background: var(--night);
   cursor: pointer;
+  transition: opacity 1.2s ease;
 }
+.hero__video.is-on { opacity: 1; }
 
 /* about */
 .about h2 { color: var(--gold); }
@@ -221,7 +240,15 @@ h3 { font-size: 1.35rem; margin: 0.9em 0 0.2em; }
   border-radius: 2px;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
 }
-.player__frame img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7); }
+.player__frame picture {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 1.2s ease;
+}
+.player__frame picture.is-fading { opacity: 0; pointer-events: none; }
+.player__frame img { width: 100%; height: 100%; object-fit: cover; }
 .player figcaption { text-align: center; font-size: 0.95rem; max-width: 30rem; margin: 0 auto; }
 .player__frame video,
 .player__video {
@@ -232,7 +259,10 @@ h3 { font-size: 1.35rem; margin: 0.9em 0 0.2em; }
   object-fit: cover;
   background: var(--night);
   cursor: pointer;
+  opacity: 0;
+  transition: opacity 1.2s ease;
 }
+.player__video.is-on { opacity: 1; }
 
 /* stories */
 .stories { display: grid; gap: clamp(3rem, 6vw, 4.5rem); margin-top: 2.5rem; }
@@ -470,10 +500,8 @@ html[data-hour="night"] {
 /* hidden dream lines, revealed by a soft light */
 .dreamlight {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 680vh;
+  inset: 0;
+  height: auto;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
@@ -487,7 +515,7 @@ html[data-hour="night"] {
   line-height: 1.4;
   color: var(--gold);
 }
-.dreamlight__idle { opacity: 0.04; }
+.dreamlight__idle { opacity: 0; }
 .dreamlight__reveal {
   position: absolute;
   inset: 0;
@@ -507,4 +535,11 @@ html[data-hour="night"] {
     -webkit-mask-image: radial-gradient(circle 8.5rem at var(--lx, 50%) var(--ly, 40%), #000 0%, #000 30%, transparent 72%);
     mask-image: radial-gradient(circle 8.5rem at var(--lx, 50%) var(--ly, 40%), #000 0%, #000 30%, transparent 72%);
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__media picture,
+  .hero__video,
+  .player__frame picture,
+  .player__video { transition: none; }
 }

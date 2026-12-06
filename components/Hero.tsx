@@ -17,7 +17,9 @@ export default function Hero() {
       </div>
       {playing ? null : (
         <a className="hero__down" href="#about" aria-label="Scroll to About">
-          ↓
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </a>
       )}
     </section>

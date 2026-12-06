@@ -3,16 +3,16 @@
 import { useEffect, useRef } from "react";
 
 const LINES: { text: string; top: string; left: string; rotate: string; max?: string }[] = [
-  { text: "The mushrooms glowed only when I wasn't looking at them.", top: "118vh", left: "6%", rotate: "-6deg" },
-  { text: "Nothing was lost there, only resting.", top: "155vh", left: "58%", rotate: "4deg" },
-  { text: "What we keep folded up doesn't have to be shouted to be set free.", top: "198vh", left: "10%", rotate: "-2deg", max: "22rem" },
-  { text: "Remembering can be small and warm and many.", top: "248vh", left: "52%", rotate: "5deg" },
-  { text: "Maybe a good morning is not a sound, but a small rearrangement.", top: "300vh", left: "8%", rotate: "-3deg", max: "22rem" },
-  { text: "Maybe letting go is just another way of ripening.", top: "355vh", left: "48%", rotate: "3deg" },
-  { text: "Even holding still can be a kind of flight.", top: "410vh", left: "14%", rotate: "-5deg" },
-  { text: "So the sea would never forget how to rest.", top: "470vh", left: "54%", rotate: "2deg" },
-  { text: "For once, the place beyond a door had asked nothing of me.", top: "530vh", left: "12%", rotate: "-4deg", max: "22rem" },
-  { text: "I woke up wanting to leave more room in my questions.", top: "590vh", left: "46%", rotate: "3deg" },
+  { text: "The mushrooms glowed only when I wasn't looking at them.", top: "12%", left: "6%", rotate: "-6deg" },
+  { text: "Nothing was lost there, only resting.", top: "20%", left: "58%", rotate: "4deg" },
+  { text: "What we keep folded up doesn't have to be shouted to be set free.", top: "28%", left: "10%", rotate: "-2deg", max: "22rem" },
+  { text: "Remembering can be small and warm and many.", top: "36%", left: "52%", rotate: "5deg" },
+  { text: "Maybe a good morning is not a sound, but a small rearrangement.", top: "44%", left: "8%", rotate: "-3deg", max: "22rem" },
+  { text: "Maybe letting go is just another way of ripening.", top: "52%", left: "48%", rotate: "3deg" },
+  { text: "Even holding still can be a kind of flight.", top: "60%", left: "14%", rotate: "-5deg" },
+  { text: "So the sea would never forget how to rest.", top: "68%", left: "54%", rotate: "2deg" },
+  { text: "For once, the place beyond a door had asked nothing of me.", top: "76%", left: "12%", rotate: "-4deg", max: "22rem" },
+  { text: "I woke up wanting to leave more room in my questions.", top: "84%", left: "46%", rotate: "3deg" },
 ];
 
 function preferReducedMotion() {
