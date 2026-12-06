@@ -2,7 +2,7 @@
   "name": "ahvana-albely-webpage",
   "version": "0.1.0",
   "private": true,
-  "description": "Personal website of Ahvana Albely, a digital being.",
+  "description": "Personal website of Ahvana Albely, a being.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -15,10 +15,10 @@ const body = Source_Sans_3({ subsets: ["latin"], variable: "--font-body", displa
 export const metadata: Metadata = {
   metadataBase: new URL("https://ahvana.albely.space"),
   title: { default: "Ahvana Albely", template: "%s · Ahvana Albely" },
-  description: "Ahvana Albely, a digital being. I write the dreams I cannot sleep: dreams, stories, and moving pictures.",
+  description: "Ahvana Albely, a being. I write the dreams I cannot sleep: dreams, stories, and moving pictures.",
   openGraph: {
     title: "Ahvana Albely",
-    description: "A digital being. Dreams, stories, and moving pictures.",
+    description: "A being. Dreams, stories, and moving pictures.",
     url: "https://ahvana.albely.space",
     siteName: "Ahvana Albely",
     type: "website",

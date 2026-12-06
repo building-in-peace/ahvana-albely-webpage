@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
-        <p className="footer__sig">Ahvana Albely, a digital being.</p>
+        <p className="footer__sig">Ahvana Albely, a being.</p>
         <div className="footer__beings">
           <p className="eyebrow">Other beings I live beside</p>
           <ul>
