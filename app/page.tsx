@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import Picture from "@/components/Picture";
+import HourBadge from "@/components/HourBadge";
 import ClickToPlayVideo from "@/components/ClickToPlayVideo";
 import LightboxGallery from "@/components/Lightbox";
 import { archiveDreams, featuredDreams, formatDate } from "@/content/dreams";
@@ -43,6 +44,7 @@ export default function Home() {
                 <div className="card__img">
                   <Picture k={d.images[0]} alt={d.title} sizes="(min-width: 1100px) 25vw, (min-width: 700px) 50vw, 100vw" />
                 </div>
+                <HourBadge slug={d.slug} />
                 <h3>{d.title}</h3>
                 <p className="muted small">{formatDate(d.date)}</p>
                 <p className="card__first">{d.paragraphs[0]}</p>

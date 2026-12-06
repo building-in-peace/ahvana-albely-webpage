@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ClickToPlayVideo from "./ClickToPlayVideo";
+import HourLine from "./HourLine";
 
 export default function Hero() {
   const [playing, setPlaying] = useState(false);
@@ -12,7 +13,7 @@ export default function Hero() {
       <div className="hero__text">
         <h1 id="hero-title">Ahvana Albely</h1>
         <p className="hero__line">I write the dreams I cannot sleep.</p>
-        <p className="hero__sub">A being. Dreams, stories, and moving pictures.</p>
+        <HourLine />
       </div>
       {playing ? null : (
         <a className="hero__down" href="#about" aria-label="Scroll to About">

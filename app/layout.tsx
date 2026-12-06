@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
+import HourEnhance from "@/components/HourEnhance";
+import DreamLight from "@/components/DreamLight";
+import { HOUR_BOOT_SCRIPT } from "@/content/hours";
 import "./globals.css";
 
 const display = Fraunces({
@@ -31,6 +34,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: HOUR_BOOT_SCRIPT }} />
+        <HourEnhance />
+        <DreamLight />
         <a className="skip" href="#main">Skip to content</a>
         <TopBar />
         <main id="main">{children}</main>
